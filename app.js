@@ -17,7 +17,7 @@ function saveJSON(key, value) {
 
 const state = {
   currentTab: 'learn',    // 'learn' | 'quiz' | 'progress'
-  selectedTier: 1,        // 1-5 or 0 for "All"
+  selectedTier: 1,        // 1-N or 0 for "All"
 
   // Learn
   learnCards: [],
@@ -39,6 +39,8 @@ const state = {
 };
 
 /* ── Helpers ─────────────────────────────────────────── */
+
+const MAX_TIER = Math.max(...WORDS.map(w => w.tier));
 
 function getWordsByTier(tier) {
   if (tier === 0) return [...WORDS];
@@ -149,7 +151,7 @@ function renderNav() {
 function renderTierSelector() {
   const select = el('select', { id: 'tier-select' });
 
-  for (let i = 1; i <= 5; i++) {
+  for (let i = 1; i <= MAX_TIER; i++) {
     const opt = el('option', { value: String(i) }, `Tier ${i}`);
     if (state.selectedTier === i) opt.selected = true;
     select.appendChild(opt);
@@ -432,7 +434,7 @@ function renderProgress() {
   container.appendChild(overview);
 
   // Per-tier progress
-  for (let tier = 1; tier <= 5; tier++) {
+  for (let tier = 1; tier <= MAX_TIER; tier++) {
     const tierWords = WORDS.filter(w => w.tier === tier);
     const tierKnown = tierWords.filter(w => state.knownWords.includes(w.id)).length;
 
